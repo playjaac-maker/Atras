@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestra Navidad Juntos ✨</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Tipografías románticas y elegantes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'script': ['"Dancing Script"', 'cursive'],
+                        'serif': ['"Playfair Display"', 'serif'],
+                        'sans': ['"Montserrat"', 'sans-serif'],
+                    },
+                    colors: {
+                        'night-deep': '#090d1a',
+                        'velvet-red': '#4a121f',
+                        'warm-gold': '#f3d08a',
+                        'soft-rose': '#f8c8dc',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'heartbeat': 'heartbeat 1.8s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        heartbeat: {
+                            '0%, 100%': { transform: 'scale(1)' },
+                            '15%': { transform: 'scale(1.18)' },
+                            '30%': { transform: 'scale(1)' },
+                            '45%': { transform: 'scale(1.12)' },
+                            '60%': { transform: 'scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Fondo degradado invernal romántico */
+        body {
+            background: radial-gradient(circle at 50% 20%, #2a1529 0%, #12172d 55%, #070a14 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #fff8f0;
+        }
+
+        /* Tarjeta estilo Glassmorphism cálido */
+        .glass-card {
+            background: rgba(255, 245, 238, 0.06);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(243, 208, 138, 0.25);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 0 25px rgba(243, 208, 138, 0.06);
+        }
+
+        .countdown-box {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+            border: 1px solid rgba(243, 208, 138, 0.22);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .countdown-box:hover {
+            transform: translateY(-4px);
+            border-color: rgba(243, 208, 138, 0.55);
+        }
+
+        /* Brillo dorado sutil en textos */
+        .gold-glow {
+            text-shadow: 0 0 20px rgba(243, 208, 138, 0.45);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-warm-gold/30 selection:text-warm-gold flex flex-col justify-between relative">
+
+    <!-- Canvas de fondo animado: Nieve, Estrellas y Luces Bokeh -->
+    <canvas id="winterCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Destello superior cálido decorativo -->
+    <div class="fixed top-[-15%] left-1/2 -translate-x-1/2 w-[80vw] h-[40vh] bg-amber-500/10 blur-[120px] rounded-full pointer-events-none z-0"></div>
+
+    <!-- Barra superior sutil -->
+    <header class="relative z-20 w-full max-w-5xl mx-auto px-4 sm:px-6 pt-5 flex justify-center sm:justify-start items-center">
+        <div class="flex items-center gap-2 text-warm-gold/80 text-xs sm:text-sm tracking-widest uppercase">
+            <span>✨ 12 Dic — 25 Dic</span>
+        </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="relative z-10 flex-grow flex items-center justify-center px-4 py-8 sm:py-12">
+        <div class="glass-card w-full max-w-3xl rounded-3xl p-6 sm:p-10 md:p-12 text-center relative overflow-hidden">
+            
+            <!-- Adorno superior de estrella -->
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-warm-gold/10 border border-warm-gold/30 mb-5 animate-float">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-warm-gold" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2l2.39 7.26H22l-6.19 4.5 2.36 7.24L12 16.5l-6.17 4.5 2.36-7.24L2 9.26h7.61L12 2z"/>
+                </svg>
+            </div>
+
+            <!-- Saludo Romántico -->
+            <p class="font-script text-3xl sm:text-4xl md:text-5xl text-warm-gold gold-glow mb-2">
+                De Jhonny para Dallyana
+            </p>
+
+            <h1 class="font-serif text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white mb-4">
+                Cuenta regresiva
+            </h1>
+
+            <p class="font-sans text-sm sm:text-base md:text-lg text-amber-100/85 max-w-xl mx-auto leading-relaxed font-light mb-8 sm:mb-10">
+                "Cada segundo que pasa me acerca más a abrazarte bajo las luces de Navidad y celebrar el mejor regalo de mi vida: tú."
+            </p>
+
+            <!-- Contenedor de la Cuenta Regresiva -->
+            <div id="countdownContainer" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5 max-w-2xl mx-auto mb-8">
+                <!-- Días -->
+                <div class="countdown-box rounded-2xl p-4 sm:p-5 flex flex-col items-center justify-center">
+                    <span id="days" class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-warm-gold gold-glow">00</span>
+                    <span class="text-xs sm:text-sm uppercase tracking-widest text-amber-100/70 mt-2">Días</span>
+                </div>
+                <!-- Horas -->
+                <div class="countdown-box rounded-2xl p-4 sm:p-5 flex flex-col items-center justify-center">
+                    <span id="hours" class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-white">00</span>
+                    <span class="text-xs sm:text-sm uppercase tracking-widest text-amber-100/70 mt-2">Horas</span>
+                </div>
+                <!-- Minutos -->
+                <div class="countdown-box rounded-2xl p-4 sm:p-5 flex flex-col items-center justify-center">
+                    <span id="minutes" class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-white">00</span>
+                    <span class="text-xs sm:text-sm uppercase tracking-widest text-amber-100/70 mt-2">Minutos</span>
+                </div>
+                <!-- Segundos -->
+                <div class="countdown-box rounded-2xl p-4 sm:p-5 flex flex-col items-center justify-center">
+                    <span id="seconds" class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-soft-rose">00</span>
+                    <span class="text-xs sm:text-sm uppercase tracking-widest text-amber-100/70 mt-2">Segundos</span>
+                </div>
+            </div>
+
+            <!-- Mensaje Especial al llegar el 25 de Diciembre (Oculto hasta la fecha) -->
+            <div id="christmasArrivalMessage" class="hidden py-6 px-4 rounded-2xl bg-gradient-to-r from-red-900/40 via-amber-900/30 to-red-900/40 border border-warm-gold/40 mb-8">
+                <h2 class="font-script text-4xl sm:text-6xl text-warm-gold gold-glow mb-3">
+                    ¡Feliz Navidad, mi amor! 🎄❤️
+                </h2>
+                <p class="text-amber-100 text-base sm:text-lg max-w-lg mx-auto">
+                    El momento llegó. Gracias por iluminar mis días más que cualquier estrella. ¡Te amo infinitamente!
+                </p>
+            </div>
+
+            <!-- Barra de progreso romántica del 12 al 25 de diciembre -->
+            <div class="max-w-md mx-auto mb-6">
+                <div class="flex justify-between text-xs text-amber-200/70 mb-1.5 px-1">
+                    <span>12 de Diciembre</span>
+                    <span id="progressPercent">0%</span>
+                    <span>25 de Diciembre ✨</span>
+                </div>
+                <div class="w-full h-2 bg-white/10 rounded-full overflow-hidden p-[1px]">
+                    <div id="progressBar" class="h-full bg-gradient-to-r from-rose-400 via-warm-gold to-amber-300 rounded-full transition-all duration-1000" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Pie de tarjeta con dedicatoria especial y corazón latente -->
+            <div class="pt-4 border-t border-white/10 flex flex-col items-center justify-center gap-1.5 text-xs sm:text-sm text-amber-100/80 max-w-lg mx-auto">
+            <!-- Pie de tarjeta con corazón latente -->
+            <div class="pt-4 border-t border-white/10 flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm text-amber-100/80 max-w-xl mx-auto leading-relaxed">
+                <span>El tiempo es relativamente oro, por eso cada momento a tu lado es mi más grande tesoro que guardo en mi corazón</span>
+                <span class="inline-block text-rose-400 animate-heartbeat text-base">❤️</span>
+            </div>
+        </div>
+    </main>
+
+    <!-- Aviso sutil que desaparece automáticamente al iniciar el sonido -->
+    <footer class="relative z-10 text-center pb-5 px-4">
+        <p id="audioHint" class="text-xs text-amber-200/60 transition-opacity duration-700">
+            ✨ Toca cualquier parte de la pantalla para disfrutar la melodía navideña
+        </p>
+    </footer>
+
+    <script>
+        /**
+         * ============================================================================
+         * 1. CUENTA REGRESIVA EN TIEMPO REAL (12 DIC 2026 -> 25 DIC 2026)
+         * ============================================================================
+         */
+        const nowInitial = new Date();
+        let targetYear = nowInitial.getFullYear();
+        if (nowInitial.getMonth() === 11 && nowInitial.getDate() > 25) {
+            targetYear += 1;
+        }
+        const START_DATE = new Date(`${targetYear}-12-12T00:00:00`).getTime();
+        const TARGET_DATE = new Date(`${targetYear}-12-25T00:00:00`).getTime();
+
+        const daysEl = document.getElementById('days');
+        const hoursEl = document.getElementById('hours');
+        const minutesEl = document.getElementById('minutes');
+        const secondsEl = document.getElementById('seconds');
+        const progressBar = document.getElementById('progressBar');
+        const progressPercent = document.getElementById('progressPercent');
+        const countdownContainer = document.getElementById('countdownContainer');
+        const christmasArrivalMessage = document.getElementById('christmasArrivalMessage');
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = TARGET_DATE - now;
+
+            // Calcular porcentaje de progreso entre el 12 y el 25 de diciembre
+            const totalDuration = TARGET_DATE - START_DATE;
+            const elapsed = now - START_DATE;
+            let percentage = Math.min(100, Math.max(0, (elapsed / totalDuration) * 100));
+            progressBar.style.width = `${percentage.toFixed(1)}%`;
+            progressPercent.textContent = `${Math.floor(percentage)}%`;
+
+            // Si ya llegó el 25 de diciembre
+            if (distance <= 0) {
+                countdownContainer.classList.add('hidden');
+                christmasArrivalMessage.classList.remove('hidden');
+                progressBar.style.width = '100%';
+                progressPercent.textContent = '100%';
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            daysEl.textContent = String(days).padStart(2, '0');
+            hoursEl.textContent = String(hours).padStart(2, '0');
+            minutesEl.textContent = String(minutes).padStart(2, '0');
+            secondsEl.textContent = String(seconds).padStart(2, '0');
+        }
+
+        // Iniciar actualización cada segundo
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+
+        /**
+         * ============================================================================
+         * 2. SINTETIZADOR DE PIANO SUAVE: VILLANCICO "NOCHE DE PAZ" (WEB AUDIO API)
+         * ============================================================================
+         */
+        class SoftChristmasPiano {
+            constructor() {
+                this.ctx = null;
+                this.isPlaying = false;
+                this.timerId = null;
+                this.noteIndex = 0;
+
+                // Frecuencias musicales (Hz)
+                const N = {
+                    C3: 130.81, F3: 174.61, G3: 196.00, A3: 220.00, Bb3: 233.08,
+                    C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00,
+                    A4: 440.00, Bb4: 466.16, C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46
+                };
+
+                // Melodía y acompañamiento suave de "Noche de Paz" (Silent Night) en Fa Mayor
+                // Cada paso: { melody: [notas], bass: [notas de acorde], duration: segundos }
+                this.song = [
+                    // "No-che de paz..."
+                    { m: [N.C5], b: [N.F3, N.A3], d: 1.05 },
+                    { m: [N.D5], b: [N.C4], d: 0.35 },
+                    { m: [N.C5], b: [N.A3], d: 0.70 },
+                    { m: [N.A4], b: [N.F3, N.C4], d: 2.10 },
+
+                    // "No-che de a-mor..."
+                    { m: [N.C5], b: [N.F3, N.A3], d: 1.05 },
+                    { m: [N.D5], b: [N.C4], d: 0.35 },
+                    { m: [N.C5], b: [N.A3], d: 0.70 },
+                    { m: [N.A4], b: [N.F3, N.C4], d: 2.10 },
+
+                    // "To-do duer-me en de-rre-dor..."
+                    { m: [N.G5 || 783.99], b: [N.C3, N.G3], d: 1.40 },
+                    { m: [N.G5 || 783.99], b: [N.Bb3], d: 0.70 },
+                    { m: [N.E5], b: [N.C3, N.G3, N.Bb3], d: 2.10 },
+
+                    { m: [N.F5], b: [N.F3, N.A3], d: 1.40 },
+                    { m: [N.F5], b: [N.C4], d: 0.70 },
+                    { m: [N.C5], b: [N.F3, N.A3], d: 2.10 },
+
+                    // "En-tre los as-tros que es-par-cen su luz..."
+                    { m: [N.D5], b: [N.Bb3, N.D4], d: 1.40 },
+                    { m: [N.D5], b: [N.F4], d: 0.70 },
+                    { m: [N.F5], b: [N.Bb3, N.D4], d: 1.05 },
+                    { m: [N.E5], b: [N.F4], d: 0.35 },
+                    { m: [N.D5], b: [N.D4], d: 0.70 },
+                    { m: [N.C5], b: [N.F3, N.A3], d: 1.05 },
+                    { m: [N.D5], b: [N.C4], d: 0.35 },
+                    { m: [N.C5], b: [N.A3], d: 0.70 },
+                    { m: [N.A4], b: [N.F3, N.C4], d: 2.10 },
+
+                    // "Be-lla a-nun-cian-do al ni-ñi-to Je-sús..."
+                    { m: [N.D5], b: [N.Bb3, N.D4], d: 1.40 },
+                    { m: [N.D5], b: [N.F4], d: 0.70 },
+                    { m: [N.F5], b: [N.Bb3, N.D4], d: 1.05 },
+                    { m: [N.E5], b: [N.F4], d: 0.35 },
+                    { m: [N.D5], b: [N.D4], d: 0.70 },
+                    { m: [N.C5], b: [N.F3, N.A3], d: 1.05 },
+                    { m: [N.D5], b: [N.C4], d: 0.35 },
+                    { m: [N.C5], b: [N.A3], d: 0.70 },
+                    { m: [N.A4], b: [N.F3, N.C4], d: 2.10 },
+
+                    // "Bri-lla la es-tre-lla de paz..."
+                    { m: [N.G5 || 783.99], b: [N.C3, N.G3], d: 1.40 },
+                    { m: [N.G5 || 783.99], b: [N.Bb3], d: 0.70 },
+                    { m: [N.Bb5 || 932.33], b: [N.C3, N.E4], d: 1.05 },
+                    { m: [N.G5 || 783.99], b: [N.Bb3], d: 0.35 },
+                    { m: [N.E5], b: [N.G3], d: 0.70 },
+                    { m: [N.F5], b: [N.F3, N.A3], d: 2.10 },
+                    { m: [N.A5 || 880.00], b: [N.F3, N.C4], d: 2.10 },
+
+                    // "Bri-lla la es-tre-lla de paz."
+                    { m: [N.F5], b: [N.F3, N.A3], d: 1.05 },
+                    { m: [N.C5], b: [N.C4], d: 0.35 },
+                    { m: [N.A4], b: [N.A3], d: 0.70 },
+                    { m: [N.C5], b: [N.C3, N.G3], d: 1.05 },
+                    { m: [N.Bb4], b: [N.Bb3], d: 0.35 },
+                    { m: [N.G4], b: [N.E3 || 164.81], d: 0.70 },
+                    { m: [N.F4], b: [N.F3, N.A3, N.C4], d: 3.20 }
+                ];
+            }
+
+            initContext() {
+                if (!this.ctx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    this.ctx = new AudioCtx();
+
+                    // Filtro paso-bajo cálido para suavizar el timbre como un piano fieltro (felt piano)
+                    this.masterFilter = this.ctx.createBiquadFilter();
+                    this.masterFilter.type = 'lowpass';
+                    this.masterFilter.frequency.value = 1600;
+
+                    // Delay suave para simular acústica de sala cálida
+                    this.delay = this.ctx.createDelay();
+                    this.delay.delayTime.value = 0.28;
+                    this.delayGain = this.ctx.createGain();
+                    this.delayGain.gain.value = 0.22;
+
+                    this.masterGain = this.ctx.createGain();
+                    this.masterGain.gain.value = 0.35;
+
+                    this.masterFilter.connect(this.masterGain);
+                    this.masterFilter.connect(this.delay);
+                    this.delay.connect(this.delayGain);
+                    this.delayGain.connect(this.masterGain);
+                    this.masterGain.connect(this.ctx.destination);
+                }
+                if (this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            }
+
+            playPianoNote(freq, duration, volume = 0.28) {
+                if (!this.ctx || !this.isPlaying) return;
+                const now = this.ctx.currentTime;
+
+                // Oscilador principal (onda triangular cálida)
+                const osc1 = this.ctx.createOscillator();
+                osc1.type = 'triangle';
+                osc1.frequency.setValueAtTime(freq, now);
+
+                // Segundo oscilador sutil (senoidal una octava arriba para brillo cristalino)
+                const osc2 = this.ctx.createOscillator();
+                osc2.type = 'sine';
+                osc2.frequency.setValueAtTime(freq * 2, now);
+
+                const noteGain = this.ctx.createGain();
+                const overtoneGain = this.ctx.createGain();
+                overtoneGain.gain.value = 0.14;
+
+                // Envolvente tipo piano acústico (ataque suave, caída natural)
+                const releaseTime = Math.max(duration * 1.4, 1.2);
+                noteGain.gain.setValueAtTime(0.0001, now);
+                noteGain.gain.linearRampToValueAtTime(volume, now + 0.035);
+                noteGain.gain.exponentialRampToValueAtTime(0.0001, now + releaseTime);
+
+                osc1.connect(noteGain);
+                osc2.connect(overtoneGain);
+                overtoneGain.connect(noteGain);
+                noteGain.connect(this.masterFilter);
+
+                osc1.start(now);
+                osc2.start(now);
+                osc1.stop(now + releaseTime + 0.1);
+                osc2.stop(now + releaseTime + 0.1);
+            }
+
+            scheduleNext() {
+                if (!this.isPlaying) return;
+
+                const step = this.song[this.noteIndex];
+                // Tocar notas de melodía
+                step.m.forEach(freq => this.playPianoNote(freq, step.d, 0.28));
+                // Tocar notas de acompañamiento más suaves
+                step.b.forEach(freq => this.playPianoNote(freq, step.d * 1.2, 0.13));
+
+                this.noteIndex = (this.noteIndex + 1) % this.song.length;
+                this.timerId = setTimeout(() => this.scheduleNext(), step.d * 1000);
+            }
+
+            toggle() {
+                if (this.isPlaying) {
+                    this.stop();
+                } else {
+                    this.start();
+                }
+                return this.isPlaying;
+            }
+
+            start() {
+                this.initContext();
+                if (this.ctx.state === 'running' && !this.isPlaying) {
+                    this.isPlaying = true;
+                    this.scheduleNext();
+                    const hint = document.getElementById('audioHint');
+                    if (hint) hint.style.opacity = '0';
+                }
+            }
+        }
+
+        const piano = new SoftChristmasPiano();
+
+        // Iniciar la melodía automáticamente al cargar y desbloquear al primer gesto del usuario
+        function unlockAndPlayBackgroundMusic() {
+            piano.start();
+            if (piano.isPlaying) {
+                ['click', 'touchstart', 'keydown', 'scroll'].forEach(evt => {
+                    window.removeEventListener(evt, unlockAndPlayBackgroundMusic);
+                });
+            }
+        }
+
+        ['click', 'touchstart', 'keydown', 'scroll'].forEach(evt => {
+            window.addEventListener(evt, unlockAndPlayBackgroundMusic, { passive: true });
+        });
+
+
+        /**
+         * ============================================================================
+         * 3. FONDO ANIMADO: NIEVE, LUCES BOKEH, ESTRELLAS Y SILUETA BLANCA DE SANTA
+         * ============================================================================
+         */
+        const canvas = document.getElementById('winterCanvas');
+        const ctx = canvas.getContext('2d');
+
+        let width, height;
+        let snowflakes = [];
+        let bokehLights = [];
+        let stars = [];
+
+        // Estado de la silueta blanca de Santa Claus y sus renos
+        const santaSleigh = {
+            active: false,
+            x: -350,
+            y: 120,
+            speed: 1.35,
+            scale: 1,
+            wavePhase: 0,
+            nextPassTimer: null
+        };
+
+        function scheduleNextSantaPass(delayMs) {
+            if (santaSleigh.nextPassTimer) clearTimeout(santaSleigh.nextPassTimer);
+            santaSleigh.nextPassTimer = setTimeout(() => {
+                santaSleigh.scale = width < 640 ? 0.52 : 0.82;
+                santaSleigh.x = -340 * santaSleigh.scale;
+                santaSleigh.y = Math.max(75, height * (0.12 + Math.random() * 0.16));
+                santaSleigh.speed = width < 640 ? 1.15 : 1.55;
+                santaSleigh.wavePhase = 0;
+                santaSleigh.active = true;
+            }, delayMs);
+        }
+
+        function drawWhiteSantaAndReindeer(ctx, x, y, scale, wavePhase) {
+            ctx.save();
+            const bobY = Math.sin(wavePhase) * 6;
+            ctx.translate(x, y + bobY);
+            ctx.scale(scale, scale);
+
+            // Todo completamente en blanco puro con un ligero resplandor suave
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+            ctx.shadowColor = 'rgba(255, 255, 255, 0.45)';
+            ctx.shadowBlur = 12;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+
+            // 1. Trineo de Santa (parte izquierda, mirando hacia la derecha)
+            ctx.beginPath();
+            // Patines inferiores curvos
+            ctx.moveTo(-155, 28);
+            ctx.lineTo(-75, 28);
+            ctx.quadraticCurveTo(-55, 28, -50, 12);
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.95)';
+            ctx.lineWidth = 3.5;
+            ctx.stroke();
+
+            // Soportes de los patines
+            ctx.beginPath();
+            ctx.moveTo(-135, 28);
+            ctx.lineTo(-130, 16);
+            ctx.moveTo(-90, 28);
+            ctx.lineTo(-85, 16);
+            ctx.lineWidth = 3;
+            ctx.stroke();
+
+            // Cuerpo del trineo
+            ctx.beginPath();
+            ctx.moveTo(-152, -8);
+            ctx.quadraticCurveTo(-155, 18, -135, 18);
+            ctx.lineTo(-78, 18);
+            ctx.quadraticCurveTo(-62, 18, -60, -2);
+            ctx.quadraticCurveTo(-78, 4, -95, 2);
+            ctx.quadraticCurveTo(-120, 0, -135, -14);
+            ctx.quadraticCurveTo(-146, -18, -152, -8);
+            ctx.closePath();
+            ctx.fill();
+
+            // Saco de regalos detrás de Santa
+            ctx.beginPath();
+            ctx.arc(-132, -10, 13, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Silueta de Santa Claus sentado en el trineo
+            ctx.beginPath();
+            // Torso y abrigo
+            ctx.ellipse(-102, -8, 13, 16, -0.1, 0, Math.PI * 2);
+            ctx.fill();
+            // Cabeza
+            ctx.beginPath();
+            ctx.arc(-98, -26, 7.5, 0, Math.PI * 2);
+            ctx.fill();
+            // Gorro de Santa con pompón hacia atrás
+            ctx.beginPath();
+            ctx.moveTo(-105, -28);
+            ctx.quadraticCurveTo(-100, -40, -91, -30);
+            ctx.quadraticCurveTo(-105, -38, -116, -30);
+            ctx.closePath();
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(-118, -29, 3, 0, Math.PI * 2);
+            ctx.fill();
+            // Brazo extendido sosteniendo las riendas
+            ctx.beginPath();
+            ctx.moveTo(-94, -14);
+            ctx.lineTo(-76, -12);
+            ctx.lineWidth = 4.5;
+            ctx.stroke();
+
+            // 2. Riendas conectando a Santa con los renos
+            ctx.beginPath();
+            ctx.moveTo(-76, -12);
+            ctx.quadraticCurveTo(-20, -2, 35, -10);
+            ctx.moveTo(-76, -12);
+            ctx.quadraticCurveTo(30, 2, 135, -12);
+            ctx.lineWidth = 1.4;
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.75)';
+            ctx.stroke();
+
+            // 3. Dos parejas de renos galopando hacia la derecha
+            const reindeerOffsets = [
+                { rx: 35, ry: -4, phaseOffset: 0 },
+                { rx: 135, ry: -8, phaseOffset: 1.4 }
+            ];
+
+            reindeerOffsets.forEach(r => {
+                const gallop = Math.sin(wavePhase * 2.2 + r.phaseOffset);
+                ctx.save();
+                ctx.translate(r.rx, r.ry + gallop * 2.5);
+
+                // Cuerpo del reno
+                ctx.beginPath();
+                ctx.ellipse(0, 0, 16, 7.5, -0.12, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Colita
+                ctx.beginPath();
+                ctx.arc(-16, -3, 2.5, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Cuello y cabeza
+                ctx.beginPath();
+                ctx.moveTo(11, -3);
+                ctx.lineTo(20, -16);
+                ctx.lineTo(25, -15);
+                ctx.lineTo(16, 1);
+                ctx.closePath();
+                ctx.fill();
+
+                // Hocico
+                ctx.beginPath();
+                ctx.ellipse(24, -16, 6.5, 3.8, 0.1, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Cornamenta (astas blancas)
+                ctx.beginPath();
+                ctx.moveTo(19, -19);
+                ctx.lineTo(15, -30);
+                ctx.moveTo(17, -24);
+                ctx.lineTo(21, -28);
+                ctx.moveTo(16, -27);
+                ctx.lineTo(11, -29);
+                ctx.lineWidth = 1.8;
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.92)';
+                ctx.stroke();
+
+                // Patas delanteras y traseras en movimiento
+                ctx.lineWidth = 2.6;
+                // Pata delantera 1
+                ctx.beginPath();
+                ctx.moveTo(11, 4);
+                ctx.lineTo(18 + gallop * 5, 14);
+                ctx.lineTo(23 + gallop * 6, 19);
+                ctx.stroke();
+                // Pata delantera 2
+                ctx.beginPath();
+                ctx.moveTo(9, 5);
+                ctx.lineTo(12 - gallop * 4, 16);
+                ctx.stroke();
+                // Pata trasera 1
+                ctx.beginPath();
+                ctx.moveTo(-11, 4);
+                ctx.lineTo(-19 - gallop * 5, 15);
+                ctx.lineTo(-24 - gallop * 6, 19);
+                ctx.stroke();
+                // Pata trasera 2
+                ctx.beginPath();
+                ctx.moveTo(-9, 5);
+                ctx.lineTo(-13 + gallop * 4, 16);
+                ctx.stroke();
+
+                ctx.restore();
+            });
+
+            ctx.restore();
+        }
+
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            initParticles();
+        }
+
+        function initParticles() {
+            // Copos de nieve suaves
+            const snowCount = Math.min(110, Math.floor((width * height) / 12000));
+            snowflakes = Array.from({ length: snowCount }, () => ({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                radius: Math.random() * 2.8 + 0.8,
+                speedY: Math.random() * 0.8 + 0.3,
+                speedX: Math.random() * 0.5 - 0.25,
+                opacity: Math.random() * 0.65 + 0.25,
+                wobble: Math.random() * Math.PI * 2
+            }));
+
+            // Luces navideñas desenfocadas (bokeh dorado y rosa cálido)
+            const bokehColors = [
+                'rgba(243, 208, 138, 0.12)', // Dorado cálido
+                'rgba(255, 183, 197, 0.09)', // Rosa suave
+                'rgba(255, 223, 150, 0.10)', // Ámbar luz de vela
+                'rgba(220, 90, 110, 0.08)'   // Rojo terciopelo sutil
+            ];
+            const bokehCount = width < 640 ? 12 : 20;
+            bokehLights = Array.from({ length: bokehCount }, () => ({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                radius: Math.random() * 45 + 20,
+                color: bokehColors[Math.floor(Math.random() * bokehColors.length)],
+                vx: (Math.random() - 0.5) * 0.25,
+                vy: (Math.random() - 0.5) * 0.25,
+                pulsePhase: Math.random() * Math.PI * 2
+            }));
+
+            // Estrellas centelleantes en la parte superior
+            const starCount = width < 640 ? 30 : 55;
+            stars = Array.from({ length: starCount }, () => ({
+                x: Math.random() * width,
+                y: Math.random() * (height * 0.65),
+                radius: Math.random() * 1.4 + 0.4,
+                twinkleSpeed: Math.random() * 0.03 + 0.01,
+                phase: Math.random() * Math.PI * 2
+            }));
+        }
+
+        function animateBackground() {
+            ctx.clearRect(0, 0, width, height);
+
+            // 1. Dibujar estrellas centelleantes
+            stars.forEach(star => {
+                star.phase += star.twinkleSpeed;
+                const alpha = 0.25 + Math.abs(Math.sin(star.phase)) * 0.75;
+                ctx.beginPath();
+                ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 248, 225, ${alpha})`;
+                ctx.fill();
+            });
+
+            // 2. Dibujar luces bokeh navideñas desenfocadas
+            bokehLights.forEach(light => {
+                light.x += light.vx;
+                light.y += light.vy;
+                light.pulsePhase += 0.015;
+
+                if (light.x < -light.radius) light.x = width + light.radius;
+                if (light.x > width + light.radius) light.x = -light.radius;
+                if (light.y < -light.radius) light.y = height + light.radius;
+                if (light.y > height + light.radius) light.y = -light.radius;
+
+                const currentRadius = light.radius + Math.sin(light.pulsePhase) * 5;
+                const gradient = ctx.createRadialGradient(
+                    light.x, light.y, 0,
+                    light.x, light.y, currentRadius
+                );
+                gradient.addColorStop(0, light.color);
+                gradient.addColorStop(1, 'rgba(0, 0, 0, 0)');
+
+                ctx.beginPath();
+                ctx.arc(light.x, light.y, currentRadius, 0, Math.PI * 2);
+                ctx.fillStyle = gradient;
+                ctx.fill();
+            });
+
+            // 3. Dibujar copos de nieve cayendo suavemente
+            snowflakes.forEach(flake => {
+                flake.wobble += 0.02;
+                flake.y += flake.speedY;
+                flake.x += flake.speedX + Math.sin(flake.wobble) * 0.3;
+
+                if (flake.y > height) {
+                    flake.y = -5;
+                    flake.x = Math.random() * width;
+                }
+                if (flake.x > width) flake.x = 0;
+                if (flake.x < 0) flake.x = width;
+
+                ctx.beginPath();
+                ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 255, 255, ${flake.opacity})`;
+                ctx.fill();
+            });
+
+            // 4. Dibujar la silueta blanca de Santa Claus y sus renos cuando esté cruzando
+            if (santaSleigh.active) {
+                santaSleigh.x += santaSleigh.speed;
+                santaSleigh.wavePhase += 0.045;
+                drawWhiteSantaAndReindeer(
+                    ctx,
+                    santaSleigh.x,
+                    santaSleigh.y,
+                    santaSleigh.scale,
+                    santaSleigh.wavePhase
+                );
+
+                // Cuando termina de cruzar la pantalla, programar su próxima aparición
+                if (santaSleigh.x > width + 260 * santaSleigh.scale) {
+                    santaSleigh.active = false;
+                    scheduleNextSantaPass(22000);
+                }
+            }
+
+            requestAnimationFrame(animateBackground);
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        window.onload = function () {
+            resizeCanvas();
+            animateBackground();
+            unlockAndPlayBackgroundMusic();
+            // Primera aparición de Santa a los 4 segundos de abrir la página
+            scheduleNextSantaPass(4000);
+        };
+    </script>
+</body>
+</html>
